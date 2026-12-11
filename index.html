@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Menuju Ramadan</title>
+<meta name="claude:search" content="Pelacak amalan harian menuju Ramadan 1448 H dengan hero langit malam dan hitung mundur live. Centang tahajud, sholat taubat, qabliyah Subuh, sedekah subuh, dan puasa Senin-Kamis selama Rajab dan Sya’ban. Dashboard berisi cincin progres, level XP, grafik pekan, peta panas 90 hari, streak, dan lencana, lalu berganti ke mode Ramadan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f3;--card:#fff;--ink:#12262c;--mute:#5d7074;--line:#dbe5e2;--acc:#0e7a6d;--acc2:#dff3ee;--gold:#a86b0a;--gold2:#fbefd2;--sh:0 6px 24px rgba(10,40,50,.08);box-sizing:border-box;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141d;--card:#102535;--ink:#e9f0ec;--mute:#9bb2b5;--line:#1f3c50;--acc:#5fd1b4;--acc2:#12413f;--gold:#f2c35b;--gold2:#3a3015;--sh:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08141d;--card:#102535;--ink:#e9f0ec;--mute:#9bb2b5;--line:#1f3c50;--acc:#5fd1b4;--acc2:#12413f;--gold:#f2c35b;--gold2:#3a3015;--sh:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:70px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #f2c35b;outline-offset:2px}
+.hero{position:relative;overflow:hidden;color:#f4efe0;background:radial-gradient(120% 90% at 85% 0%,#25716a 0%,transparent 55%),linear-gradient(165deg,#07121f,#0f3040 65%,#14504f);border-radius:0 0 32px 32px;padding:calc(26px + env(safe-area-inset-top,0px)) 18px 34px}
+.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.star{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.pill{display:inline-block;background:rgba(242,195,91,.16);border:1px solid rgba(242,195,91,.5);color:#f2c35b;border-radius:99px;padding:3px 14px;font-size:.85rem;font-weight:700}
+h1{font-family:Amiri,Georgia,serif;font-size:2.7rem;line-height:1.1;margin:12px 0 4px}
+.sub{opacity:.8;max-width:46ch}
+.cd{display:flex;gap:10px;margin:22px 0 6px}
+.cd div{flex:1;max-width:110px;text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:16px;padding:12px 4px}
+.cd b{display:block;font:700 2.1rem/1 Amiri,Georgia,serif;font-variant-numeric:tabular-nums;color:#fff}
+.cd span{font-size:.75rem;opacity:.75}
+.tl{display:flex;gap:4px;margin:24px 0 4px;position:relative}
+.seg{flex:1;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.07);font-size:.78rem;opacity:.8}
+.seg b{display:block;font-size:.92rem}
+.seg.on{background:rgba(242,195,91,.2);opacity:1;box-shadow:inset 0 0 0 1px rgba(242,195,91,.6)}
+.mk{position:absolute;top:-8px;width:4px;height:calc(100% + 16px);background:#f2c35b;border-radius:3px;box-shadow:0 0 12px #f2c35b}
+.pb{height:9px;background:var(--line);border-radius:6px;overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f2c35b);border-radius:6px;transition:width .5s}
+main{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.tabs{display:flex;gap:6px;margin:-24px 0 20px;padding:6px;background:var(--card);border-radius:18px;box-shadow:var(--sh);position:sticky;top:8px;z-index:5}
+.tab{flex:1;border:0;background:transparent;border-radius:13px;padding:12px 6px;font-weight:700;color:var(--mute);transition:.2s}
+.tab.on{background:linear-gradient(135deg,#0e7a6d,#14917f);color:#fff}
+h2{font-family:Amiri,Georgia,serif;font-size:1.5rem;margin:26px 0 10px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.top{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 1.9rem Amiri,Georgia,serif}
+.mute{color:var(--mute);font-size:.9rem}
+.lv{display:inline-block;background:var(--gold2);color:var(--gold);font-weight:800;border-radius:8px;padding:1px 10px;font-size:.85rem}
+.datebar{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;font-size:1.2rem}
+.ib:disabled{opacity:.35}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid transparent;box-shadow:var(--sh);border-radius:18px;padding:14px 16px;margin-bottom:10px;transition:.2s}
+.item:active{transform:scale(.985)}
+.ico{flex:none;width:50px;height:50px;border-radius:15px;background:var(--acc2);display:grid;place-items:center;font-size:1.6rem}
+.item b{display:block}
+.ck{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:800}
+.item.done{border-color:var(--acc);background:linear-gradient(135deg,var(--acc2),var(--card))}
+.item.done .ck{background:var(--acc);border-color:var(--acc);color:#fff;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.tag{background:var(--gold2);color:var(--gold);font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px}
+.amt{display:flex;gap:8px;align-items:center;margin:-2px 0 12px 8px}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+input{width:150px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px}
+.st .e{font-size:1.4rem}
+.st .n{font:700 1.9rem/1.1 Amiri,Georgia,serif;margin-top:2px}
+.st .n small{font:400 .8rem "Plus Jakarta Sans",sans-serif;color:var(--mute)}
+.week{display:flex;gap:8px;align-items:flex-end;height:170px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.76rem;color:var(--mute);gap:4px}
+.bar{width:100%;max-width:40px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#14917f,var(--acc));min-height:4px;transition:height .5s}
+.col.td .bar{background:linear-gradient(180deg,#f2c35b,#d9941f)}
+.col b{color:var(--ink);font-size:.78rem}
+.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--line);opacity:.5}
+.heat i.l1{background:var(--acc);opacity:.3}.heat i.l2{background:var(--acc);opacity:.55}.heat i.l3{background:var(--acc);opacity:.8}.heat i.l4{background:var(--acc);opacity:1}
+.heat i.now{outline:2px solid #f2c35b;opacity:1}
+.leg{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:.75rem;color:var(--mute)}
+.leg i{width:12px;height:12px;border-radius:3px;background:var(--acc)}
+.hb{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hb:last-child{border:0}
+.hb .m{flex:1}
+.chip{background:var(--gold2);color:var(--gold);font-weight:800;font-size:.8rem;border-radius:8px;padding:2px 10px;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bd{text-align:center;border:1.5px dashed var(--line);border-radius:18px;padding:14px 10px;filter:grayscale(1);opacity:.55}
+.bd.on{filter:none;opacity:1;border:1.5px solid #f2c35b;background:linear-gradient(160deg,var(--gold2),var(--card));box-shadow:var(--sh)}
+.bd .e{font-size:2rem}.bd b{display:block;font-size:.9rem}
+.juz{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.juz button{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:.82rem}
+.juz button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+footer{margin-top:30px;font-size:.82rem;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){h1{font-size:2.2rem}.ring{width:96px;height:96px}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero"></header>
+<main id="app"></main>
+<script>
+var HAB=[
+ {id:'tahajud',e:'🌙',n:'Sholat Tahajud',d:'Sepertiga malam terakhir, 2 rakaat atau lebih.'},
+ {id:'taubat',e:'🤲',n:'Sholat Taubat',d:'2 rakaat, lalu istighfar dan berdoa.'},
+ {id:'qabliyah',e:'🕌',n:'Qabliyah Subuh',d:'2 rakaat ringan sebelum Subuh.'},
+ {id:'sedekah',e:'💝',n:'Sedekah Subuh',d:'Sekecil apa pun, setelah Subuh.'}
+];
+var S={log:{},amt:{},juz:[],sim:'auto'};
+try{var raw=localStorage.getItem('mr-v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem('mr-v1',JSON.stringify(S))}catch(e){}}
+function pad(n){return String(n).padStart(2,'0')}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function D(y,m,d){return new Date(y,m-1,d)}
+var RAJAB=D(2026,12,10),SYA=D(2027,1,9),RAM=D(2027,2,8),END=D(2027,3,9);
+var DAYS=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],FULL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function diff(a,b){return Math.round((b-a)/864e5)}
+function today(){var n=new Date();return D(n.getFullYear(),n.getMonth()+1,n.getDate())}
+function add(d,n){return D(d.getFullYear(),d.getMonth()+1,d.getDate()+n)}
+function fmt(d){return FULL[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
+var view=today(),tab='today';
+function realPhase(d){return d>=RAM?'ramadan':d>=SYA?'syaban':'rajab'}
+function phase(d){return S.sim!=='auto'?S.sim:realPhase(d)}
+function isMK(d){return d.getDay()===1||d.getDay()===4}
+function fastDay(d){return phase(d)==='ramadan'||isMK(d)}
+function items(d){
+ var l=HAB.slice(),r=phase(d)==='ramadan';
+ l.push({id:'puasa',e:'🍃',n:r?'Puasa Ramadan':'Puasa Senin-Kamis',d:r?'Wajib setiap hari selama Ramadan.':'Sunnah, utamanya hari Senin dan Kamis.'});
+ if(r){l.push({id:'tarawih',e:'✨',n:'Tarawih dan Witir',d:'Malam hari setelah Isya.'});l.push({id:'tilawah',e:'📖',n:'Tilawah Al-Qur’an',d:'Targetkan satu juz per hari.'})}
+ return l;
+}
+function req(d){return items(d).filter(function(x){return x.id!=='puasa'||fastDay(d)})}
+function done(d,id){var r=S.log[key(d)];return !!(r&&r[id])}
+function cnt(d){var c=0;req(d).forEach(function(x){if(done(d,x.id))c++});return c}
+function pct(d){var n=req(d).length;return n?cnt(d)/n:0}
+function skip(id,d){return id==='puasa'&&!isMK(d)}
+function streak(id){var d=today(),n=0,g=0;if(!done(d,id)&&!skip(id,d))d=add(d,-1);
+ while(g++<400){if(skip(id,d)){d=add(d,-1);continue}if(done(d,id)){n++;d=add(d,-1)}else break}return n}
+function best(id){var ks=Object.keys(S.log).sort();if(!ks.length)return 0;var p=ks[0].split('-'),d=D(+p[0],+p[1],+p[2]),t=today(),b=0,c=0;
+ while(d<=t){if(!skip(id,d)){if(done(d,id)){c++;if(c>b)b=c}else c=0}d=add(d,1)}return b}
+function total(id){var n=0;for(var k in S.log)if(S.log[k][id])n++;return n}
+function allDone(){var n=0;for(var k in S.log)for(var i in S.log[k])if(S.log[k][i])n++;return n}
+function mkProg(){var t=today(),d=RAJAB,s=0,o=0,e=t<END?t:END;while(d<=e){if(isMK(d)){s++;if(done(d,'puasa'))o++}d=add(d,1)}return{ok:o,sch:s}}
+function totalAmt(){var s=0;for(var k in S.amt)s+=+S.amt[k]||0;return s}
+function rp(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')}
+function fullDays(){var n=0;for(var k in S.log){var p=k.split('-'),d=D(+p[0],+p[1],+p[2]);if(cnt(d)===req(d).length&&cnt(d)>0)n++}return n}
+function bestAll(){return Math.max(best('tahajud'),best('taubat'),best('qabliyah'),best('sedekah'))}
+var BADGES=[
+ {e:'🌱',n:'Langkah pertama',d:'Centang satu amalan',f:function(){return allDone()>0}},
+ {e:'🌙',n:'Malam terjaga',d:'Tahajud 3 hari beruntun',f:function(){return best('tahajud')>=3}},
+ {e:'🌅',n:'Pembuka Subuh',d:'Qabliyah 7 hari beruntun',f:function(){return best('qabliyah')>=7}},
+ {e:'💝',n:'Tangan di atas',d:'Sedekah subuh 10 kali',f:function(){return total('sedekah')>=10}},
+ {e:'🤲',n:'Kembali pada-Nya',d:'Taubat 7 hari beruntun',f:function(){return best('taubat')>=7}},
+ {e:'🍃',n:'Pejuang Senin-Kamis',d:'Puasa 4 kali',f:function(){return total('puasa')>=4}},
+ {e:'⭐',n:'Pekan penuh',d:'7 hari lengkap',f:function(){return fullDays()>=7}},
+ {e:'🏆',n:'Siap Ramadan',d:'Tahajud 21 hari beruntun',f:function(){return best('tahajud')>=21}}
+];
+function tg(id){var k=key(view);S.log[k]=S.log[k]||{};S.log[k][id]=!S.log[k][id];save();render()}
+function nav(n){var v=add(view,n);if(v<=today()){view=v;render()}}
+function setTab(t){tab=t;render();window.scrollTo({top:document.getElementById('tabs').offsetTop-8,behavior:'smooth'})}
+function setSim(v){S.sim=v;save();render()}
+function setAmt(v){S.amt[key(view)]=Math.max(0,+v||0);save();render()}
+function tj(n){var i=S.juz.indexOf(n);if(i<0)S.juz.push(n);else S.juz.splice(i,1);save();render()}
+function ring(p,sz,sw){var r=(sz-sw)/2,c=2*Math.PI*r;return '<svg width="'+sz+'" height="'+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="'+sw+'"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+(p>=1?'#f2c35b':'var(--acc)')+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" style="transition:stroke-dashoffset .6s"/></svg>'}
+function sky(){var s='<svg class="sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="cm"><rect width="400" height="300" fill="#fff"/><circle cx="338" cy="58" r="30" fill="#000"/></mask></defs><circle cx="328" cy="62" r="34" fill="#f2c35b" mask="url(#cm)"/><circle cx="328" cy="62" r="60" fill="#f2c35b" opacity=".07"/>';
+ [[40,40,1.6],[90,120,1.2],[150,30,1.4],[220,90,1],[270,20,1.5],[60,210,1.2],[360,150,1.3],[190,200,1],[300,230,1.4],[20,120,1]].forEach(function(p,i){s+='<circle class="star" style="animation-delay:'+i*.4+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="#fff"/>'});
+ return s+'</svg>'}
+function tick(){var el=document.getElementById('cd');if(!el)return;var ms=Math.max(0,RAM-new Date()),s=Math.floor(ms/1000);
+ var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ el.querySelectorAll('b').forEach(function(b,i){b.textContent=i?pad(v[i]):v[i]})}
+function hero(){
+ var t=today(),ph=phase(view),sim=S.sim!=='auto',nm={rajab:'Rajab 1448 H',syaban:'Sya’ban 1448 H',ramadan:'Ramadan 1448 H'};
+ var rd=sim&&view<RAM?1:diff(RAM,view)+1,pos=Math.min(100,Math.max(0,diff(RAJAB,t)/diff(RAJAB,END)*100));
+ var h=sky()+'<div class="in"><span class="pill">'+(sim?'Pratinjau · ':'')+nm[ph]+'</span><h1>'+(ph==='ramadan'?'Marhaban ya Ramadan':'Menuju Ramadan')+'</h1>';
+ if(ph==='ramadan'){h+='<p class="sub">Hari ke-'+Math.min(rd,30)+' dari 30. Jaga ritme ibadahmu.</p><div class="pb" style="margin-top:20px;background:rgba(255,255,255,.18)"><i style="width:'+Math.min(rd,30)/30*100+'%"></i></div>'}
+ else h+='<p class="sub">Bangun kebiasaan sejak Rajab dan Sya’ban, supaya Ramadan terasa ringan. 1 Ramadan 1448 H diperkirakan Senin, 8 Februari 2027.</p><div class="cd" id="cd"><div><b>0</b><span>hari</span></div><div><b>00</b><span>jam</span></div><div><b>00</b><span>menit</span></div><div><b>00</b><span>detik</span></div></div>';
+ h+='<div class="tl">'+[['rajab','Rajab','10 Des - 8 Jan'],['syaban','Sya’ban','9 Jan - 7 Feb'],['ramadan','Ramadan','8 Feb - 9 Mar']].map(function(s){return '<div class="seg'+(s[0]===ph?' on':'')+'"><b>'+s[1]+'</b>'+s[2]+'</div>'}).join('')+'<div class="mk" style="left:calc('+pos+'% - 2px)"></div></div></div>';
+ document.getElementById('hero').innerHTML=h;tick()}
+function todayTab(){
+ var t=today(),c=cnt(view),n=req(view).length,p=pct(view),xp=allDone()*10,lv=Math.floor(xp/100)+1;
+ var h='<div class="card top"><div class="ring">'+ring(p,118,11)+'<b>'+Math.round(p*100)+'%</b></div><div style="flex:1"><div class="mute">'+fmt(view)+'</div><div style="font-weight:800;font-size:1.15rem">'+c+' dari '+n+' amalan selesai</div><div style="margin:6px 0"><span class="lv">Level '+lv+'</span> <span class="mute">'+xp+' XP</span></div><div class="pb"><i style="width:'+xp%100+'%"></i></div><div class="mute" style="margin-top:4px">'+(100-xp%100)+' XP lagi ke level berikutnya</div></div></div>';
+ h+='<div class="datebar"><h2 style="margin:0">Amalan harian</h2><div style="display:flex;gap:8px"><button class="ib" aria-label="Hari sebelumnya" onclick="nav(-1)">‹</button><button class="ib" aria-label="Hari berikutnya" onclick="nav(1)"'+(diff(view,t)<=0?' disabled':'')+'>›</button></div></div>';
+ items(view).forEach(function(x){var on=done(view,x.id),tag='';
+  if(x.id==='puasa'&&phase(view)!=='ramadan')tag='<span class="tag">'+(isMK(view)?'jadwal hari ini':'opsional')+'</span>';
+  h+='<button class="item'+(on?' done':'')+'" aria-pressed="'+on+'" onclick="tg(\''+x.id+'\')"><span class="ico">'+x.e+'</span><span><b>'+x.n+tag+'</b><span class="mute">'+x.d+'</span></span><span class="ck">✓</span></button>';
+  if(x.id==='sedekah'&&on)h+='<div class="amt"><label class="mute" for="a">Nominal (opsional)</label><input id="a" type="number" min="0" inputmode="numeric" value="'+(S.amt[key(view)]||'')+'" onchange="setAmt(this.value)"></div>'});
+ return h}
+function dashTab(){
+ var t=today(),mp=mkProg(),el=Math.max(1,diff(RAJAB,t)+1),h='<div class="stats">';
+ h+='<div class="st"><div class="e">🔥</div><div class="n">'+bestAll()+'<small> hari</small></div><div class="mute">Streak terbaik</div></div>';
+ h+='<div class="st"><div class="e">✅</div><div class="n">'+allDone()+'<small> amalan</small></div><div class="mute">Total dikerjakan</div></div>';
+ h+='<div class="st"><div class="e">🍃</div><div class="n">'+mp.ok+'<small>/'+mp.sch+'</small></div><div class="mute">Puasa Senin-Kamis</div></div>';
+ h+='<div class="st"><div class="e">💝</div><div class="n" style="font-size:1.35rem">'+rp(totalAmt())+'</div><div class="mute">'+total('sedekah')+'× sedekah subuh</div></div></div>';
+ h+='<h2>Grafik 7 hari</h2><div class="card"><div class="week">';
+ for(var i=6;i>=0;i--){var d=add(t,-i),p=pct(d);h+='<div class="col'+(i?'':' td')+'"><b>'+Math.round(p*100)+'%</b><div class="bar" style="height:'+Math.max(4,p*110)+'px"></div>'+DAYS[d.getDay()]+'</div>'}
+ h+='</div></div><h2>Peta konsistensi 90 hari</h2><div class="card"><div class="heat">';
+ for(var j=0;j<90;j++){var dd=add(RAJAB,j),f=dd>t?-1:pct(dd),l=f<0?'':f===0?'':f<.4?'l1':f<.7?'l2':f<1?'l3':'l4';
+  h+='<i class="'+l+(key(dd)===key(t)?' now':'')+'" title="'+fmt(dd)+(f>=0?' · '+Math.round(f*100)+'%':'')+'"></i>'}
+ h+='</div><div class="leg">Sepi <i style="opacity:.3"></i><i style="opacity:.55"></i><i style="opacity:.8"></i><i></i> Penuh</div><div class="mute">Dari 10 Desember 2026 sampai 9 Maret 2027. Kotak berbingkai emas adalah hari ini.</div></div>';
+ h+='<h2>Progres per amalan</h2><div class="card">';
+ HAB.concat([{id:'puasa',e:'🍃',n:'Puasa Senin-Kamis'}]).forEach(function(x){
+  var r=x.id==='puasa'?(mp.sch?mp.ok/mp.sch:0):Math.min(1,total(x.id)/el);
+  h+='<div class="hb"><span class="ico" style="width:42px;height:42px;font-size:1.3rem">'+x.e+'</span><div class="m"><b>'+x.n+'</b><div class="pb" style="margin-top:6px"><i style="width:'+r*100+'%"></i></div><div class="mute">'+Math.round(r*100)+'% · total '+total(x.id)+' · terbaik '+best(x.id)+'</div></div><span class="chip">🔥 '+streak(x.id)+'</span></div>'});
+ h+='</div><h2>Lencana</h2><div class="badges">';
+ var g=0;BADGES.forEach(function(b){var ok=b.f();if(ok)g++;h+='<div class="bd'+(ok?' on':'')+'"><div class="e">'+b.e+'</div><b>'+b.n+'</b><span class="mute">'+b.d+'</span></div>'});
+ h+='</div><div class="mute" style="margin-top:8px">'+g+' dari '+BADGES.length+' lencana terbuka.</div>';
+ if(phase(view)==='ramadan'){h+='<h2>Khatam 30 juz</h2><div class="card"><div class="juz">';for(var q=1;q<=30;q++)h+='<button class="'+(S.juz.indexOf(q)>=0?'on':'')+'" aria-label="Juz '+q+'" onclick="tj('+q+')">'+q+'</button>';h+='</div><div class="mute" style="margin-top:8px">'+S.juz.length+' dari 30 juz</div></div>'}
+ return h}
+function render(){
+ hero();
+ var tabs='<div class="tabs" id="tabs" role="tablist"><button role="tab" aria-selected="'+(tab==='today')+'" class="tab'+(tab==='today'?' on':'')+'" onclick="setTab(\'today\')">Amalan hari ini</button><button role="tab" aria-selected="'+(tab==='dash')+'" class="tab'+(tab==='dash'?' on':'')+'" onclick="setTab(\'dash\')">Dashboard</button></div>';
+ var f='<footer><label for="sim">Tampilan: </label><select id="sim" onchange="setSim(this.value)">'+[['auto','Otomatis sesuai tanggal'],['rajab','Pratinjau Rajab'],['syaban','Pratinjau Sya’ban'],['ramadan','Pratinjau Ramadan']].map(function(o){return '<option value="'+o[0]+'"'+(S.sim===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><p>Tanggal mengikuti Kalender Hijriah Kemenag. Awal Ramadan resmi menunggu sidang isbat. Data tersimpan di browser ini saja.</p></footer>';
+ document.getElementById('app').innerHTML=tabs+(tab==='today'?todayTab():dashTab())+f}
+render();setInterval(tick,1000);
+</script>
+</body>
+</html>
